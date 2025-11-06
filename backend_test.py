@@ -27,7 +27,7 @@ class PhotographyStudioAPITester:
             "details": details
         })
 
-    def run_test(self, name, method, endpoint, expected_status, data=None, headers=None):
+    def run_test(self, name, method, endpoint, expected_status, data=None, headers=None, timeout=10):
         """Run a single API test"""
         url = f"{self.api_url}/{endpoint}"
         if headers is None:
@@ -35,9 +35,9 @@ class PhotographyStudioAPITester:
 
         try:
             if method == 'GET':
-                response = requests.get(url, headers=headers, timeout=10)
+                response = requests.get(url, headers=headers, timeout=timeout)
             elif method == 'POST':
-                response = requests.post(url, json=data, headers=headers, timeout=10)
+                response = requests.post(url, json=data, headers=headers, timeout=timeout)
 
             success = response.status_code == expected_status
             details = f"Status: {response.status_code}"
