@@ -105,7 +105,8 @@ class PhotographyStudioAPITester:
         }
         
         print(f"   🗣️  Testing chat with session: {self.session_id}")
-        success, response = self.run_test("Chat Endpoint", "POST", "chat", 200, chat_data)
+        print("   ⏳ Note: GPT-5 API calls may take 20-30 seconds...")
+        success, response = self.run_test("Chat Endpoint", "POST", "chat", 200, chat_data, timeout=35)
         
         if success:
             if 'response' in response and 'session_id' in response:
