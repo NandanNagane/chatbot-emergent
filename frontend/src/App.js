@@ -50,7 +50,18 @@ const Home = () => {
       recognitionRef.current.onerror = (event) => {
         console.error('Speech recognition error:', event.error);
         setIsListening(false);
-        toast.error('Voice recognition failed. Please try again.');
+        
+        if (event.error === 'not-allowed') {
+          toast.error('Microphone access denied. Please enable microphone permissions in your browser settings.');
+        } else if (event.error === 'no-speech') {
+          toast.info('No speech detected. Please try speaking again.');
+        } else if (event.error === 'audio-capture') {
+          toast.error('No microphone found. Please connect a microphone and try again.');
+        } else if (event.error === 'network') {
+          toast.error('Network error. Voice recognition requires an internet connection.');
+        } else {
+          toast.error(`Voice recognition error: ${event.error}. Please try typing instead.`);
+        }
       };
 
       recognitionRef.current.onend = () => {
