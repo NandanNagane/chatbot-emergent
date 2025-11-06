@@ -202,6 +202,21 @@ const Home = () => {
 
       {/* Chatbot Section */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        {/* Voice Feature Notice */}
+        {voiceSupported && (
+          <div data-testid="voice-notice" className="mb-4 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+            <div className="flex-shrink-0 mt-0.5">
+              <Mic className="h-5 w-5 text-amber-600" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-sm font-semibold text-amber-900 mb-1" style={{ fontFamily: "'Inter', sans-serif" }}>Voice Input Available</h3>
+              <p className="text-xs text-amber-800" style={{ fontFamily: "'Inter', sans-serif" }}>
+                Click the microphone button below to speak your question. You'll be prompted to allow microphone access the first time you use it.
+              </p>
+            </div>
+          </div>
+        )}
+        
         <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl overflow-hidden border border-stone-200">
           {/* Chat Header */}
           <div className="bg-gradient-to-r from-amber-600 to-amber-700 px-6 py-4 flex items-center justify-between">
