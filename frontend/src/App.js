@@ -86,6 +86,11 @@ const Home = () => {
   }, []);
 
   const toggleVoiceRecognition = () => {
+    if (!recognitionRef.current) {
+      toast.error('Voice recognition is not supported in your browser. Please use Chrome, Edge, or Safari.');
+      return;
+    }
+    
     if (isListening) {
       recognitionRef.current?.stop();
       setIsListening(false);
@@ -93,9 +98,23 @@ const Home = () => {
       try {
         recognitionRef.current?.start();
         setIsListening(true);
+        toast.info('Speak now... Click microphone again to stop.');
       } catch (error) {
         console.error('Error starting recognition:', error);
-        toast.error('Could not start voice recognition');
+        if (error.name === 'InvalidStateError') {
+          // Recognition is already started, try to restart
+          recognitionRef.current?.stop();
+          setTimeout(() => {
+            try {
+              recognitionRef.current?.start();
+              setIsListening(true);
+            } catch (e) {
+              toast.error('Could not start voice recognition. Please refresh the page.');
+            }
+          }, 100);
+        } else {
+          toast.error('Could not start voice recognition. Please check microphone permissions.');
+        }
       }
     }
   };
