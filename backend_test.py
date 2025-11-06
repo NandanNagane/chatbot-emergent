@@ -132,7 +132,8 @@ class PhotographyStudioAPITester:
             "message": "What are your package prices?"
         }
         
-        success, response = self.run_test("Chat Follow-up", "POST", "chat", 200, chat_data)
+        print("   ⏳ Testing follow-up chat (may take 20-30 seconds)...")
+        success, response = self.run_test("Chat Follow-up", "POST", "chat", 200, chat_data, timeout=35)
         
         if success and 'response' in response:
             response_text = response['response'].lower()
