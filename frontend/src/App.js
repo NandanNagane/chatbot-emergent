@@ -302,9 +302,13 @@ const Home = () => {
                 <Send className="h-5 w-5" />
               </Button>
             </div>
-            {recognitionRef.current && (
+            {voiceSupported ? (
               <p className="text-xs text-stone-500 mt-2 text-center" style={{ fontFamily: "'Inter', sans-serif" }}>
-                Voice input available • Click microphone to speak
+                🎤 Voice input available • Click microphone to speak • Allow microphone permissions when prompted
+              </p>
+            ) : (
+              <p className="text-xs text-amber-600 mt-2 text-center" style={{ fontFamily: "'Inter', sans-serif" }}>
+                Voice input not available. Please use Chrome, Edge, or Safari for voice features.
               </p>
             )}
           </div>
