@@ -288,8 +288,9 @@ const Home = () => {
                 variant="outline"
                 size="icon"
                 onClick={toggleVoiceRecognition}
-                disabled={isLoading}
-                className={`rounded-xl ${isListening ? 'bg-red-100 border-red-300' : 'border-stone-300 hover:bg-amber-50'}`}
+                disabled={isLoading || !voiceSupported}
+                className={`rounded-xl ${isListening ? 'bg-red-100 border-red-300' : 'border-stone-300 hover:bg-amber-50'} ${!voiceSupported ? 'opacity-40 cursor-not-allowed' : ''}`}
+                title={voiceSupported ? 'Click to start voice input' : 'Voice input not available in this browser'}
               >
                 {isListening ? <MicOff className="h-5 w-5 text-red-600" /> : <Mic className="h-5 w-5" />}
               </Button>
